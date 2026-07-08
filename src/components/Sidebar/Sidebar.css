@@ -1,0 +1,240 @@
+/* ==========================================================================
+   SIDEBAR - ESTILO PROFISSIONAL OTIMIZADO
+   ========================================================================== */
+
+.sidebar {
+  width: 280px;
+  height: 100%;
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+}
+
+/* Scrollbar personalizada da sidebar */
+.sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--accent-blue);
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-purple);
+}
+
+/* ==========================================================================
+   TOPO DA SIDEBAR — agora só o botão de recolher/expandir
+   (logo e nome do site foram pra Navbar)
+   ========================================================================== */
+
+.sidebarTop {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--border-soft);
+  min-height: 64px;
+}
+
+/* ==========================================================================
+   BOTÃO DO MENU
+   ========================================================================== */
+
+.menuButton {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.menuButton:hover {
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+
+.menuButton:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   MENU
+   ========================================================================== */
+
+.sidebarMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 16px;
+  flex: 1;
+}
+
+.sidebarMenu a {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.sidebarMenu a:hover {
+  background: rgba(56, 189, 248, 0.08);
+  color: var(--accent-blue);
+  transform: translateX(4px);
+}
+
+.sidebarMenu a.active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(56, 189, 248, 0.05));
+  color: var(--accent-blue);
+  border-left: 3px solid var(--accent-blue);
+  font-weight: 700;
+}
+
+.sidebarMenu a svg {
+  min-width: 20px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.sidebarMenu a:hover svg {
+  transform: scale(1.1);
+  color: var(--accent-blue);
+}
+
+/* ==========================================================================
+   ESTADO ENCOLHIDO (Fixado para o JavaScript funcionar em Desktop)
+   ========================================================================== */
+
+.sidebar.collapsed {
+  width: 90px;
+}
+
+.sidebar.collapsed .sidebarMenu a span {
+  display: none;
+}
+
+.sidebar.collapsed .sidebarMenu a {
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebar.collapsed .sidebarMenu a:hover {
+  transform: translateX(0);
+}
+
+.sidebar.collapsed .sidebarMenu a svg {
+  min-width: 24px;
+}
+
+.sidebar.collapsed .sidebarMenu a.active {
+  border-left: none;
+  border-top: 2px solid var(--accent-blue);
+}
+
+.sidebar.collapsed .sidebarTop {
+  justify-content: center;
+  padding: 20px 12px;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (Apenas para comportamento automático em telas menores)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .sidebar { width: 90px; }
+  .sidebarMenu a span { display: none; }
+  .sidebarMenu a { justify-content: center; padding: 0; }
+  .sidebarMenu a:hover { transform: translateX(0); }
+  .sidebarMenu a svg { min-width: 24px; }
+  .sidebarMenu a.active { border-left: none; border-top: 2px solid var(--accent-blue); }
+  .sidebarTop { justify-content: center; padding: 20px 12px; }
+}
+
+@media (max-width: 768px) {
+  .sidebar { width: 70px; }
+  .menuButton { width: 36px; height: 36px; }
+  .sidebarMenu a { height: 44px; }
+  .sidebarMenu a svg { min-width: 20px; }
+}
+
+@media (max-width: 480px) {
+  .sidebar { width: 60px; }
+  .menuButton { width: 32px; height: 32px; }
+  .sidebarMenu a { height: 40px; }
+  .sidebarMenu a svg { min-width: 18px; }
+}
+
+/* ==========================================================================
+   MOBILE: OFF-CANVAS (sidebar escondida, abre com o botão hambúrguer)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px; /* volta pro tamanho cheio, já que agora ela desliza por cima */
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 300;
+  }
+
+  .sidebar.sidebar-aberta {
+    transform: translateX(0);
+  }
+
+  /* Reseta o modo "ícone-only" que era usado no breakpoint anterior,
+     já que no mobile agora a sidebar abre com texto e ícone completos */
+  .sidebar .sidebarMenu a span {
+    display: inline;
+  }
+
+  .sidebar .sidebarMenu a {
+    justify-content: flex-start;
+    padding: 0 16px;
+  }
+
+  .sidebar .sidebarTop {
+    justify-content: flex-start;
+    padding: 20px;
+  }
+}
+
+/* Overlay escuro atrás da sidebar quando aberta no mobile */
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 250;
+  }
+}
